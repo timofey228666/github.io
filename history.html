@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История - ЗАО Сахарный Комбинат Тихорецкий</title>
+    
+    <!-- Ссылки на шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Общие стили и сброс --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-image: url(/photohistory.jpg);
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #141b29; /* Цвет фона на случай, если картинка не загрузится */
+        }
+
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(20, 27, 41, 0.9) 0%, rgba(20, 27, 41, 0.85) 100%), url('https://images.unsplash.com/photo-1547204489-7965f1d5300e?q=80&w=2070&auto=format&fit=crop') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+            z-index: -1;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Шапка сайта (унифицированная) --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+            position: relative; /* Для позиционирования меню */
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 22px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-menu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover, #info-trigger:hover {
+            color: #f39c12;
+            cursor: pointer;
+        }
+        
+        /* --- Стили для Бургер-меню --- */
+        #menu { 
+            position: absolute; 
+            top: 70px; /* Отступ от шапки */
+            right: 0; 
+            background-color: rgba(20, 27, 41, 0.9); /* Фон в стиле сайта */
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            width: 250px; /* Ширина меню */
+            padding: .5em 0; /* Уменьшаем вертикальные паддинги */
+            z-index: 100; /* Чтобы меню было поверх других элементов */
+            overflow: hidden; /* Скрываем углы у дочерних элементов */
+        }
+        
+        #menu ul { 
+            padding: 0; 
+            margin: 0;
+            display: flex;
+            flex-direction: column; /* Располагаем пункты вертикально */
+            gap: 0;
+        }
+        
+        #menu ul li { 
+            list-style-type: none;
+        }
+
+        #menu ul li a {
+            display: block; /* Делаем ссылку блочным элементом */
+            padding: 1em;
+            color: #ffffff;
+            text-decoration: none; /* Убираем подчеркивание */
+            transition: all .3s ease-out;
+            font-size: 16px;
+        }
+        
+        #menu ul li a:hover {
+            cursor: pointer;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+
+        /* --- Основное содержимое --- */
+        .main-content {
+            padding: 50px 0;
+            flex-grow: 1;
+        }
+
+        .main-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #e67e22;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-text {
+            flex: 2;
+        }
+
+        .timeline-text p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 15px;
+        }
+        
+        .timeline-text p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .timeline-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .timeline-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- Футер --- */
+        .footer {
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer p {
+            margin-bottom: 8px;
+        }
+        
+        .footer p:last-child {
+            margin-bottom: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="background-image"></div>
+
+    <div class="container">
+        <!-- УНИФИЦИРОВАННЫЙ HEADER -->
+        <header class="header">
+            <div class="logo">Сахарный Комбинат</div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="/index.html">Главная</a></li>
+                    <li><a href="/kontact.html" target="_blank">Контакты</a></li>
+                    <li><a id="info-trigger">Информация</a></li>
+                </ul>
+            </nav>
+            <!-- Интегрированное Бургер-меню -->
+            <nav id="menu">
+                <ul>
+                    <li><a href="#" target="_blank">Производство сахара</a></li>
+                    <li><a href="#" target="_blank">Производство гранулированного жома</a></li>
+                    <li><a href="#" target="_blank">Производство патоки</a></li>
+                    <li><a href="/history.html" target="_blank">История завода</a></li>
+                    <li><a href="/kontact.html" target="_blank">Вакансии</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <h1>Хроника развития «Сахарного комбината Тихорецкий»</h1>
+
+            <div class="timeline-item">
+                <div class="timeline-text">
+                    <p>В апреле 1957 года Совет Министров СССР принял решение о создании на Кубани крупного района свеклосеяния и производства сахара. В соответствии с этим и последующими решениями правительства было намечено построить на Кубани в короткие сроки за 2-2,5 года 15 крупных сахарных заводов.</p>
+                    <p>Вот такой точкой отсчета стала для нашего государства, для Кубани, для каждого жителя поселка Малороссийского знаменательная дата. В ноябре 1957 года был заложен фундамент под здание ТЭЦ, главный корпус. Затем началось строительство промышленных объектов завода, где трудились не только строители Тихорецкого района, но и посланцы со всех уголков страны, из Болгарии, учащиеся профтехучилищ, студенты техникумов и институтов.</p>
+                </div>
+                <div class="timeline-image">
+                    <img src="http://sugartih.ru/images/history/history-1.jpg" alt="Панорама завода">
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-text">
+                    <p>24 марта 1959 года, была проведена горячая проба завода по переработке сахарной свеклы, а 25 марта в 11 часов на заводе был получен первый сахар. В эту первую смену было переработано около десяти тысяч центнеров свеклы. А с 31 августа сахарный завод Малороссийский был запущен на полную мощность. В сезон сахароварения 1959 года было переработано 558,8 тонн свеклы и получено 28,6 тонн сахара.</p>
+                    <p>В 1961 году впервые на заводе начали перерабатывать сахар – сырец из Кубы. За год выработано белого сахара из сахара – сырца 137891 ц.</p>
+                </div>
+                <div class="timeline-image">
+                    <img src="http://sugartih.ru/images/history/history-2.jpg" alt="Сахарная свекла на конвейере">
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-text">
+                    <p>В 1964 году завод достиг проектной мощности 2500 тонн в сутки. Работа коллектива отмечалась в числе передовых коллективов Управления сахарной промышленности. Впервые коллектив добился выработки сахара для отгрузки на экспорт. Пошел сахар с маркой Малороссийского сахарного завода в Иран, Ливию, Пакистан, Югославию, Болгарию. В 1964 году в эти страны было отгружено 40760 ц.</p>
+                    <p>В 1967 году коллектив завода добился замечательных успехов. Ему были вручены знамена Управления сахарной промышленности, Министерства пищевой промышленности РСФСР.</p>
+                </div>
+                <div class="timeline-image">
+                    <img src="http://sugartih.ru/images/history/history-3.jpg" alt="Промышленное оборудование">
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-text">
+                    <p>Шли годы, завод наращивал мощности за счет реконструкции предприятия. В 1996 году установлена линия по грануляции жома с производительностью 90 тонн в сутки. С 2009 по 2011 год были реконструированы и автоматизированы вакуум аппараты, установлена новая вакуум конденсационная установка, пленочный выпарной аппарат и проведена автоматизация фильтров, что привело к улучшению качества сахара, увеличению производительности и уменьшению расхода топлива.</p>
+                    <p>В 2016 году ЗАО «Сахарный комбинат Тихорецкий» вошел в группу АО фирма «Агрокомплекс» им. Н.И.Ткачева. По инвестиционной программе были установлены новые центрифуги, что привело к снижению содержания сахара в мелассе и увеличению выхода сахара.</p>
+                    <p>В период с 2016 года по 2020 год предприятием было переработано 3367375 тонн сахарной свеклы, выработано 469877 тонн сахара. Среднесуточная производительность выросла с 5423 т/сутки в 2016 году до 6342 т/сутки в 2020 году.</p>
+                </div>
+                <div class="timeline-image">
+                    <img src="http://sugartih.ru/images/history/history-4.jpg" alt="Мешки с сахаром на складе">
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="footer">
+            <p>© 2017-2025 - Все права защищены - ЗАО "Сахарный комбинат Тихорецкий"</p>
+            <p>Управляющая компания АО фирма «Агрокомплекс» им. Н.И. Ткачева</p>
+        </footer>
+    </div>
+    
+    <!-- СКРИПТЫ ДЛЯ МЕНЮ -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            // Скрыть меню по умолчанию
+            $("#menu").hide();
+
+            // При клике на "Информация", переключаем показ меню
+            $("#info-trigger").click(function(event){
+                event.stopPropagation(); // Остановка "всплытия" события
+                $("#menu").slideToggle();
+            });
+
+            // Скрывать меню при клике в любом другом месте документа
+            $(document).click(function(){
+                $("#menu").slideUp();
+            });
+
+            // Предотвратить закрытие меню при клике на само меню
+            $("#menu").click(function(event){
+                event.stopPropagation();
+            });
+        });
+    </script>
+
+</body>
+</html>```

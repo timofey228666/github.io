@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЗАО Сахарный Комбинат Тихорецкий</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a2dd151c9d.js" crossorigin="anonymous"></script>
+    <style>
+        /* --- Общие стили и сброс --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            overflow-x: hidden; /* Предотвращает горизонтальную прокрутку */
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(20, 27, 41, 0.95) 0%, rgba(20, 27, 41, 0.7) 50%, rgba(20, 27, 41, 0.3) 100%), url('https://images.unsplash.com/photo-1547204489-7965f1d5300e?q=80&w=2070&auto=format&fit=crop') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed; /* Возвращаем фиксированный фон */
+            z-index: -1;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Шапка сайта --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+            position: relative; /* Для позиционирования меню */
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 22px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-menu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover, #info-trigger:hover {
+            color: #f39c12;
+            cursor: pointer;
+        }
+
+        /* --- Основное содержимое --- */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 550px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 84px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 400px;
+            margin-bottom: 45px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 70px;
+        }
+
+        /* ИЗМЕНЕНИЕ: Стиль для кнопки, теперь применяется к тегу <a> */
+        .btn-primary {
+            display: inline-block; /* Для корректного отображения padding */
+            background-color: #e67e22;
+            color: #ffffff;
+            text-decoration: none; /* Убираем подчеркивание у ссылки */
+            border: none;
+            padding: 18px 35px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #d35400;
+        }
+
+        /* --- Карточки туров --- */
+        /* ИЗМЕНЕНИЕ: Положение и отступы */
+        .tour-cards {
+            position: absolute;
+            bottom: 60px; /* Немного приподняли */
+            right: 150px; /* Сдвинули левее */
+            display: flex;
+            gap: 30px; /* Увеличили расстояние между карточками */
+        }
+
+        /* ИЗМЕНЕНИЕ: Размеры карточек */
+        .tour-card {
+            width: 260px; /* Увеличена ширина */
+            height: 300px; /* Увеличена высота */
+            border-radius: 15px;
+            background-size: cover;
+            background-position: center;
+            padding: 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .tour-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .tour-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 50%);
+            border-radius: 15px;
+        }
+
+        #card-iceland {
+            background-image: url('https://avatars.mds.yandex.net/i?id=72c2c05944975ae33a2f332bd69da34382a9fde4-6946620-images-thumbs&n=13');
+        }
+
+        #card-dolomites {
+            background-image: url('https://avatars.mds.yandex.net/i?id=46b0519a3bca6afa0ae4b3b08993c93a9d215005-9846597-images-thumbs&n=13');
+        }
+
+        #card-norway {
+            background-image: url('https://i0.wp.com/saji.my/wp-content/uploads/2021/01/black-syrup-scaled.jpg');
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .card-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .card-title-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+        
+        .card-arrow {
+            font-size: 24px;
+        }
+
+        /* --- Стили для Бургер-меню --- */
+        #menu { 
+            position: absolute; 
+            top: 70px; /* Отступ от шапки */
+            right: 0; 
+            background-color: rgba(20, 27, 41, 0.9); /* Фон в стиле сайта */
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            width: 250px; /* Ширина меню */
+            padding: .5em 0; /* Уменьшаем вертикальные паддинги */
+            z-index: 100; /* Чтобы меню было поверх других элементов */
+            overflow: hidden; /* Скрываем углы у дочерних элементов */
+        }
+        
+        #menu ul { 
+            padding: 0; 
+            margin: 0;
+            display: flex;
+            flex-direction: column; /* Располагаем пункты вертикально */
+            gap: 0;
+        }
+        
+        #menu ul li { 
+            list-style-type: none;
+        }
+
+        #menu ul li a {
+            display: block; /* Делаем ссылку блочным элементом */
+            padding: 1em;
+            color: #ffffff;
+            text-decoration: none; /* Убираем подчеркивание */
+            transition: all .3s ease-out;
+            font-size: 16px;
+        }
+        
+        #menu ul li a:hover {
+            cursor: pointer;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-image"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">Сахарный Комбинат</div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="/index.html">Главная</a></li>
+                    <li><a href="/kontact.html" target="_blank">Контакты</a></li>
+                    <li><a id="info-trigger">Информация</a></li>
+                </ul>
+            </nav>
+            <!-- Интегрированное Бургер-меню -->
+            <nav id="menu">
+                <ul>
+                    <!-- Замените # на ваши реальные ссылки -->
+                    <li><a href="#" target="_blank">Производство сахара</a></li>
+                    <li><a href="#" target="_blank">Производство гранулированного жома</a></li>
+                    <li><a href="#" target="_blank">Производство патоки</a></li>
+                    <li><a href="/history.html" target="_blank">История завода</a></li>
+                    <li><a href="/kontact.html" target="_blank">Вакансии</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <h1>ЗАО Сахарный Комбинат Тихорецкий</h1>
+            <p class="subtitle">Мировое производство сахара, гранулированного жома и патоки</p>
+            <div class="actions">
+                <!-- ИЗМЕНЕНИЕ: Кнопка стала ссылкой -->
+                <a href="kontact.html" class="btn-primary">Оставить заявку</a>
+            </div>
+        </main>
+    </div>
+
+    <div class="tour-cards">
+        <!-- ИЗМЕНЕНИЕ: Каждая карточка обернута в ссылку -->
+        <a href="#" target="_blank" style="text-decoration: none; color: inherit;">
+            <div class="tour-card" id="card-iceland">
+                <div class="card-content">
+                    <span class="card-number">01</span>
+                    <div class="card-title-wrapper">
+                        <span class="card-title">Производство<br>Сахара</span>
+                        <span class="card-arrow">→</span>
+                    </div>
+                </div>
+            </div>
+        </a>
+        <a href="#" target="_blank" style="text-decoration: none; color: inherit;">
+            <div class="tour-card" id="card-dolomites">
+                <div class="card-content">
+                    <span class="card-number">02</span>
+                    <div class="card-title-wrapper">
+                        <span class="card-title">Производство<br>Жома</span>
+                        <span class="card-arrow">→</span>
+                    </div>
+                </div>
+            </div>
+        </a>
+        <a href="#" target="_blank" style="text-decoration: none; color: inherit;">
+            <div class="tour-card" id="card-norway">
+                <div class="card-content">
+                    <span class="card-number">03</span>
+                    <div class="card-title-wrapper">
+                        <span class="card-title">Производство<br>Патоки</span>
+                        <span class="card-arrow">→</span>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+        
+    <!-- Подключение jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    
+    <!-- Скрипт для бургер-меню -->
+    <script>
+        $(document).ready(function(){
+            // Скрыть меню по умолчанию
+            $("#menu").hide();
+
+            // При клике на "Информация", переключаем показ меню
+            $("#info-trigger").click(function(event){
+                event.stopPropagation(); // Остановка "всплытия" события
+                $("#menu").slideToggle();
+            });
+
+            // Скрывать меню при клике в любом другом месте документа
+            $(document).click(function(){
+                $("#menu").slideUp();
+            });
+
+            // Предотвратить закрытие меню при клике на само меню
+            $("#menu").click(function(event){
+                event.stopPropagation();
+            });
+        });
+    </script>
+</body>
+</html>
